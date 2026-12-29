@@ -124,11 +124,15 @@ main > section, .contact {
 .veil p:empty, .veil img:not([src]) { display: none; }
 [data-nav]:focus, .hero:focus { outline: none; }
 
-/* Resume: the page sits like paper on a desk, and straightens when you reach for it */
+/* Resume: on a computer the page sits like paper on a desk, and straightens when you point at it */
 .resume { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: start; gap: 2.4rem clamp(3rem, 9vw, 10rem); background: var(--graphite); }
 .sheet { display: block; max-width: 34rem; }
-.sheet img { display: block; width: 100%; height: auto; rotate: -2.5deg; box-shadow: 0 1.4rem 3rem rgb(0 0 0 / .35); transition: rotate .45s cubic-bezier(.3, 1.6, .5, 1), scale .45s cubic-bezier(.3, 1.6, .5, 1); }
-.sheet:hover img, .sheet:focus-visible img { rotate: 0deg; scale: 1.03; }
+.sheet img { display: block; width: 100%; height: auto; box-shadow: 0 1.4rem 3rem rgb(0 0 0 / .35); }
+/* Only with a mouse. On phones and tablets it stays flat and still. */
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) {
+  .sheet img { rotate: -2.5deg; transition: rotate .45s cubic-bezier(.3, 1.6, .5, 1), scale .45s cubic-bezier(.3, 1.6, .5, 1); }
+  .sheet:hover img, .sheet:focus-visible img { rotate: 0deg; scale: 1.03; }
+}
 
 /* Services */
 .services { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: start; gap: 2.4rem clamp(3rem, 9vw, 10rem); background: var(--black); }

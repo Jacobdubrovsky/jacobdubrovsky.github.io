@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- EDIT: page title and the description search engines show -->
+  <title>Jacob Dubrovsky</title>
+  <meta name="description" content="Jacob Dubrovsky: who I am, what I'm into, and how to reach me.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23000'/><circle cx='16' cy='16' r='8' fill='%23cfae74'/><ellipse cx='16' cy='16' rx='15' ry='4' fill='none' stroke='%23fff' stroke-width='2' transform='rotate(20 16 16)'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Libre+Franklin:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Play the opening only when someone arrives at the top of the page
+    if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('intro');
+      // Safety net: show the words even if the planet never loads
+      setTimeout(() => document.documentElement.classList.add('arrived'), 10000);
+    }
+  </script>
+</head>
+
+<body>
+  <a class="skip" href="#about">Skip to content</a>
+
+  <!-- The menu lists every section that has data-nav -->
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="#top"></a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul id="menu"></ul>
+  </nav>
+
+  <header class="hero" id="top">
+    <canvas id="planet" aria-hidden="true"></canvas>
+    <div class="hero-text">
+      <!-- EDIT: to change this photo, replace photos/jacob.jpg -->
+      <img class="portrait" src="photos/jacob.jpg" alt="Jacob Dubrovsky" width="576" height="576">
+      <!-- EDIT: your name -->
+      <h1><span>Jacob</span> <span>Dubrovsky</span></h1>
+    </div>
+    <button class="skip-intro" type="button">Skip intro</button>
+  </header>
+
+  <main>
+    <section class="about" id="about" data-nav="About">
+      <h2>About me</h2>
+      <div>
+        <!-- EDIT: the heart of your bio -->
+        <p class="lead">I'm a high school junior who's curious about how the world works, from foreign policy and geopolitics to legal systems, political philosophy and human behavior.</p>
+        <p>I love a good discussion, and I enjoy tutoring and teaching others my skills. I stick with things after the excitement wears off, adjust when a plan falls apart and take it seriously when people count on me. I speak English and Russian.</p>
+        <p>I'm captain of my school's speech and debate team, I founded our mock trial team and I host a podcast called Skooltalk. I also train in Muay Thai.</p>
+      </div>
+    </section>
+
+    <section class="podcast" id="podcast" data-nav="Podcast" data-logo="photos/skooltalk.png">
+      <div>
+        <h2>Podcast</h2>
+        <p class="lead">Skooltalk is where I hand the mic to people in my community.</p>
+        <p class="links"><a href="https://www.youtube.com/@SkooltalkpodcastFTW" target="_blank" rel="noopener">YouTube</a> <a href="https://www.instagram.com/skooltalkpodcast1/" target="_blank" rel="noopener">Instagram</a></p>
+      </div>
+      <div class="logo"><img src="photos/skooltalk.png" alt="Skool Talk by Jacob" width="908" height="703"></div>
+      <div class="latest">
+        <h3>Latest episode</h3>
+        <!-- This shows the channel's newest full-length video by itself (Shorts are skipped).
+             To pin one episode instead, use src="https://www.youtube-nocookie.com/embed/VIDEO_ID" -->
+        <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UULFCYmyz-39C9qx1kJgiIcHqQ" title="Latest Skooltalk episode"
+          loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <section class="resume" id="resume" data-nav="Resume">
+      <h2>Resume</h2>
+      <!-- EDIT: to update, replace resume.pdf and resume-preview.png. Leave off home address and phone. -->
+      <div>
+        <a class="sheet" href="resume.pdf" target="_blank" rel="noopener"><img src="resume-preview.png" alt="Jacob Dubrovsky's resume. Opens the PDF." width="1700" height="2200" loading="lazy"></a>
+        <a class="get" href="resume.pdf" download="Jacob-Dubrovsky-Resume.pdf">Download PDF</a>
+      </div>
+    </section>
+
+    <section class="services" id="services" data-nav="Services">
+      <h2>Services</h2>
+      <div>
+        <!-- EDIT: what you offer -->
+        <h3>Speech and debate coaching</h3>
+        <p>I believe good coaching should be accessible. Whether you're brand new to speech and debate or already competing nationally, I'll start where you are and help you sharpen your skills.</p>
+        <p>I can coach extemporaneous speaking, impromptu, declamation and other events.</p>
+        <a class="get" href="#contact">Contact me for more information and rates</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact" data-nav="Contact">
+    <h2>Get in touch</h2>
+    <!-- EDIT: your email and phone number, each in two places -->
+    <a class="email" href="mailto:jdubrovsky8@gmail.com">jdubrovsky8@gmail.com</a>
+    <p class="phone"><a href="tel:+19787155629">978-715-5629</a></p>
+    <!-- EDIT: your profile links -->
+    <p class="links"><a href="https://www.linkedin.com/in/jacob-dubrovsky-a60268294/" target="_blank" rel="noopener">LinkedIn</a></p>
+  </footer>
+
+  <!-- Sweeps across the screen when you pick a page from the menu -->
+  <div class="veil" aria-hidden="true"><p></p><img alt=""></div>
+
+  <script src="script.js"></script>
+  <script src="site.js"></script>
+  <script src="podcast.js"></script>
+</body>
+</html>

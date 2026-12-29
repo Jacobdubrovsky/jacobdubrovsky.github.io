@@ -1,0 +1,158 @@
+/* Change these to recolour the site. The palette follows Saturn: black sky, ivory, pale gold. */
+:root {
+  --black: #000;
+  --graphite: #111216;  /* second dark, to separate sections */
+  --ivory: #ece8df;     /* text */
+  --soft: #bdbab3;      /* quieter text */
+  --gold: #cfae74;      /* accent */
+  --edge: clamp(1.25rem, 5vw, 5.5rem);
+  --gap: clamp(4.5rem, 8vw, 7.5rem);
+  --curve: clamp(1.6rem, 3.6vw, 3.5rem);   /* the planet-shaped top of each section */
+  --display: "Young Serif", "Cooper Black", Georgia, serif;                 /* name, headings */
+  --text: "Libre Franklin", "Franklin Gothic Medium", Arial, sans-serif;  /* everything else */
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html.menu-lock { overflow: hidden; }
+body { font: 400 1.0625rem/1.7 var(--text); color: var(--ivory); background: var(--black); }
+a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+ul, ol { list-style: none; padding: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; }
+h2 { font-size: clamp(2.5rem, 4.6vw, 4.2rem); line-height: 1.05; letter-spacing: -.01em; }
+h3 { font-size: 1.6rem; line-height: 1.25; }
+/* Every section gets this, so a new one looks right without any extra styling */
+main > section, .contact {
+  position: relative; margin-top: calc(-1 * var(--curve)); padding: calc(var(--gap) + var(--curve) / 2) var(--edge) calc(var(--gap) + var(--curve) / 2);
+  border-radius: 50% 50% 0 0 / var(--curve) var(--curve) 0 0;
+}
+
+.skip { position: fixed; left: 1rem; top: -5rem; z-index: 6; padding: .6rem 1rem; background: var(--ivory); color: var(--black); }
+.skip:focus { top: 1rem; }
+
+/* Menu. site.js fills it from every section that has data-nav. */
+.site-nav {
+  position: fixed; inset: 0 0 auto; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  padding: 1.3rem var(--edge); font-family: var(--text); font-size: 1rem; border-bottom: 1px solid transparent;
+  transition: background-color .35s, padding .35s, border-color .35s;
+}
+.site-nav.scrolled { background: rgb(0 0 0 / .94); border-color: #24252a; padding-block: .75rem; }
+.brand { font: 400 1.35rem/1.2 var(--display); text-decoration: none; opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
+.past .brand, .menu-open .brand { opacity: 1; visibility: visible; }
+.site-nav ul { display: flex; gap: clamp(1.2rem, 2.6vw, 2.5rem); margin-left: auto; white-space: nowrap; }
+.site-nav ul a {
+  display: inline-block; padding: .25rem 0; text-decoration: none;
+  background: linear-gradient(var(--gold), var(--gold)) left bottom / 0 3px no-repeat; transition: background-size .35s;
+}
+.site-nav ul a:hover, .site-nav ul a[aria-current] { background-size: 100% 3px; }
+.menu-button { display: none; border: 0; padding: .25rem 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+/* When the links don't fit on one line, they move behind a Menu button */
+.compact .menu-button { display: block; margin-left: auto; }
+.compact .brand, .compact .menu-button { position: relative; z-index: 1; }
+.compact ul {
+  position: fixed; inset: 0; flex-direction: column; justify-content: safe center; align-items: flex-start; gap: .9rem; overflow-y: auto;
+  padding: 5rem var(--edge) 2rem; background: var(--black); font: 400 2.3rem/1.35 var(--display); visibility: hidden; opacity: 0;
+  transition: opacity .25s, visibility .25s;
+}
+.compact.menu-open ul { visibility: visible; opacity: 1; }
+
+/* Opening */
+.hero {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;
+  min-height: 100svh; padding: 6rem var(--edge) calc(var(--curve) + 1.2rem); background: var(--black);
+}
+#planet { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+#planet:active { cursor: grabbing; }
+.hero-text { position: relative; width: fit-content; }
+.hero h1 { font-size: min(clamp(3.4rem, 9.5vw, 11rem), 16vw, 13svh); line-height: 1.06; letter-spacing: -.015em; }
+.hero h1 i { display: inline-block; font-style: normal; cursor: default; }
+.hero h1 span { display: block; }
+.hero h1 span:first-child { margin-left: .04em; }
+
+/* The photo in the opening */
+.portrait { display: block; width: min(26rem, 39svh); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; margin: 0 0 clamp(1.8rem, 4svh, 2.8rem); }
+@media (max-width: 760px) { .portrait { width: min(17rem, 33svh); } }
+
+/* The opening. script.js adds "arrived" as the planet settles, and the words follow it in. */
+.skip-intro {
+  display: none; position: absolute; right: var(--edge); bottom: 2rem; padding: .5rem 1rem; border: 0; background: var(--black);
+  color: var(--ivory); font: 400 1.05rem var(--text); text-decoration: underline; text-underline-offset: .25em; cursor: pointer;
+}
+.intro:not(.arrived):not(.quick) .skip-intro { display: block; }
+.intro:not(.arrived) .site-nav, .intro:not(.arrived) .hero-text { visibility: hidden; }
+.intro.arrived .hero h1 i { animation: drop .8s calc(var(--n) * 45ms) cubic-bezier(.3, 1.5, .5, 1) both; }
+.intro.arrived .portrait { animation: appear 1.6s .3s ease-out both; }
+.intro.arrived .site-nav { animation: appear 1.6s .8s ease-out both; }
+@keyframes appear { from { opacity: 0; } }
+@keyframes drop { from { transform: translateY(-.6em) rotate(-12deg); opacity: 0; } }
+/* script.js adds this line: what you can do with the planet */
+.hint { position: absolute; right: var(--edge); bottom: calc(var(--curve) + 1.4rem); padding: .3rem .9rem; border-radius: 99px; background: rgb(0 0 0 / .8); font-size: .95rem; color: var(--ivory); pointer-events: none; }
+.intro:not(.arrived) .hint { visibility: hidden; }
+@media (max-width: 760px) { .hint { right: auto; bottom: auto; left: var(--edge); top: 1.55rem; font-size: .85rem; } }
+
+/* Scrolling: site.js adds these, so everything still shows without JavaScript */
+.reveal { opacity: 0; translate: 0 18px; }
+.reveal.in { opacity: 1; translate: none; transition: opacity .8s ease-out, translate .9s cubic-bezier(.2, .7, .2, 1); }
+@media print { .reveal { opacity: 1; translate: none; } }
+
+/* About */
+.about { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: start; gap: 2.4rem clamp(3rem, 9vw, 10rem); background: var(--graphite); }
+.about p { max-width: 54ch; margin-top: 1.2rem; font-size: 1.2rem; color: var(--soft); }
+.about .lead { max-width: 30ch; margin: 0 0 2rem; font-family: var(--display); font-size: clamp(1.6rem, 2.5vw, 2.4rem); line-height: 1.38; color: var(--ivory); }
+
+/* Podcast. podcast.js redraws the logo as dots; the plain image shows if it can't. */
+.podcast { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 3rem clamp(3rem, 7vw, 8rem); background: var(--black); overflow: hidden; }
+.podcast p { max-width: 44ch; margin-top: 1.2rem; color: var(--soft); }
+.podcast .lead { max-width: 24ch; margin-top: 2rem; font-family: var(--display); font-size: clamp(1.5rem, 2.2vw, 2.1rem); line-height: 1.4; color: var(--ivory); }
+.latest { grid-column: 1 / -1; width: 100%; max-width: 60rem; justify-self: center; margin-top: 2rem; }
+.latest iframe { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 1.2rem; border: 0; background: var(--black); }
+.logo { position: relative; justify-self: center; width: min(100%, 38rem); cursor: pointer; }
+.logo img { display: block; width: 100%; height: auto; }
+.logo canvas { position: absolute; left: -80px; top: -80px; pointer-events: none; }
+.logo.dotted img { opacity: 0; }
+
+/* The page transition: a dark planet with a thin gold rim passes over the screen */
+.veil {
+  position: fixed; left: -10vw; right: -10vw; top: -14vh; height: 128vh; z-index: 5; display: grid; place-items: center;
+  background: var(--black); border-block: 1px solid var(--gold); border-radius: 50% / 14vh; visibility: hidden;
+}
+.veil.on { visibility: visible; }
+.veil p { font: 400 clamp(2.4rem, 6vw, 5.2rem)/1.15 var(--display); text-align: center; }
+.veil img { width: min(20rem, 60vw); height: auto; }
+.veil p:empty, .veil img:not([src]) { display: none; }
+[data-nav]:focus, .hero:focus { outline: none; }
+
+/* Resume: the page sits like paper on a desk, and straightens when you reach for it */
+.resume { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: start; gap: 2.4rem clamp(3rem, 9vw, 10rem); background: var(--graphite); }
+.sheet { display: block; max-width: 34rem; }
+.sheet img { display: block; width: 100%; height: auto; rotate: -2.5deg; box-shadow: 0 1.4rem 3rem rgb(0 0 0 / .35); transition: rotate .45s cubic-bezier(.3, 1.6, .5, 1), scale .45s cubic-bezier(.3, 1.6, .5, 1); }
+.sheet:hover img, .sheet:focus-visible img { rotate: 0deg; scale: 1.03; }
+
+/* Services */
+.services { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: start; gap: 2.4rem clamp(3rem, 9vw, 10rem); background: var(--black); }
+.services h3 { font-size: clamp(1.7rem, 2.6vw, 2.4rem); }
+.services p { max-width: 40ch; margin-top: 1rem; font-size: 1.2rem; color: var(--soft); }
+.services .get { text-align: center; }
+
+/* Contact */
+.contact { background: var(--graphite); }
+.contact p { max-width: 42ch; margin-top: 1.4rem; }
+.email { display: inline-block; margin: 2.5rem 0 1rem; font: 400 clamp(1.45rem, 3.6vw, 3.2rem)/1.3 var(--display); color: var(--gold); overflow-wrap: anywhere; }
+.contact .phone { margin-top: 0; font-size: 1.4rem; }
+
+/* Round buttons that swell when you point at them */
+.links a, .get {
+  display: inline-block; margin: .6rem .7rem 0 0; padding: .45rem 1.3rem; border: 2px solid; border-radius: 99px;
+  font-weight: 600; text-decoration: none; transition: scale .25s cubic-bezier(.3, 1.8, .5, 1), background-color .2s, color .2s;
+}
+.get { margin-top: 2.2rem; }
+.links a:hover, .get:hover { scale: 1.08; background: var(--ivory); color: var(--black); }
+@media (max-width: 760px) {
+  .about, .resume, .podcast, .services { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

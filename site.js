@@ -23,11 +23,16 @@
     button.textContent = open ? 'Close' : 'Menu';
   }
   function fit() {
+    // Measuring means laying the links out in a row for a moment. With transitions off,
+    // the hidden full-screen menu can't flash up while that happens.
+    list.style.transition = 'none';
     nav.classList.remove('compact');
     const style = getComputedStyle(nav);
     const room = nav.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
     if (list.scrollWidth + brand.offsetWidth + 40 > room) nav.classList.add('compact');
     else setMenu(false);
+    getComputedStyle(list).opacity; // apply the result before transitions come back
+    list.style.transition = '';
   }
   button.addEventListener('click', () => setMenu(!nav.classList.contains('menu-open')));
   list.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
@@ -124,7 +129,12 @@
   }
   const queue = () => { if (!waiting) { waiting = true; requestAnimationFrame(follow); } };
   addEventListener('scroll', queue, { passive: true });
-  addEventListener('resize', () => { fit(); queue(); });
+  // Phones resize the page whenever the address bar slides away; only a new width matters here
+  let width = innerWidth;
+  addEventListener('resize', () => {
+    if (innerWidth !== width) { width = innerWidth; fit(); }
+    queue();
+  });
   fit();
   follow();
   document.fonts.ready.then(fit);
